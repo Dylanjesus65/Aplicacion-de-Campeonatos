@@ -39,7 +39,7 @@ export default function StatsView({ tournament }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
       {/* Overview cards */}
-      <div className="grid-4">
+      <div className="grid-4 stats-grid">
         {[
           {
             label: 'Partidos jugados',

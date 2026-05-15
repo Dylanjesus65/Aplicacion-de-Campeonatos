@@ -827,3 +827,162 @@
   pointer-events: none;
   z-index: 50;
 }
+
+/* ============================================================
+   RESPONSIVE — MOBILE (≤ 768px)
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+  /* --- Standings table: scroll horizontal, primera columna fija --- */
+  .standings-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-lg);
+  }
+
+  .standings-table {
+    min-width: 560px;
+  }
+
+  .standings-table th,
+  .standings-table td {
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.8rem;
+  }
+
+  /* --- Match cards: score centrado, texto más compacto --- */
+  .match-team__name {
+    font-size: 0.875rem;
+  }
+
+  .match-score {
+    min-width: 70px;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .match-score__number {
+    font-size: 1.2rem;
+  }
+
+  /* --- Modal: ocupa casi toda la pantalla --- */
+  .modal {
+    padding: var(--space-5);
+    max-height: 95vh;
+    border-radius: var(--radius-lg);
+  }
+
+  /* --- Stat cards: 2 por fila en móvil --- */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* --- Bracket: ya tiene overflow-x, pero añadir hint de scroll --- */
+  .bracket-container {
+    position: relative;
+  }
+
+  .bracket-container::after {
+    content: '← desliza →';
+    display: block;
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    padding: var(--space-2) 0;
+    letter-spacing: 0.05em;
+  }
+
+  /* --- Wizard: ocultar labels en pantallas muy pequeñas --- */
+  .wizard-step__label {
+    display: none;
+  }
+
+  .wizard-step__circle {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+
+  .wizard-steps {
+    margin-bottom: var(--space-5);
+  }
+
+  /* --- Tournament detail header: stack vertical --- */
+  .tournament-header-actions {
+    width: 100%;
+    justify-content: flex-start !important;
+  }
+
+  /* --- Format grid: ya está en 1 col a 600px, más espacio --- */
+  .format-card {
+    padding: var(--space-4);
+  }
+
+  .format-card__icon {
+    font-size: 2rem;
+  }
+
+  /* --- Tabs: scroll horizontal si hay muchos --- */
+  .tabs {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+  }
+
+  .tab-btn {
+    font-size: 0.8rem;
+    padding: var(--space-2) var(--space-3);
+  }
+
+  /* --- Page header más compacto --- */
+  .page-header {
+    margin-bottom: var(--space-5);
+  }
+
+  /* --- Cards: reducir padding en móvil --- */
+  .card {
+    padding: var(--space-4);
+  }
+}
+
+/* ============================================================
+   RESPONSIVE — SMALL MOBILE (≤ 420px)
+   ============================================================ */
+
+@media (max-width: 420px) {
+
+  /* Stats: 1 columna en móviles muy pequeños */
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Stat card value más pequeño */
+  .stat-card__value {
+    font-size: 1.5rem;
+  }
+
+  /* Match card: nombre del equipo más corto */
+  .match-team__name {
+    font-size: 0.8rem;
+    max-width: 90px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Bracket match card más angosta */
+  .bracket-match {
+    width: 160px;
+  }
+
+  /* Modal full screen en móviles muy pequeños */
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    max-height: 90vh;
+  }
+}

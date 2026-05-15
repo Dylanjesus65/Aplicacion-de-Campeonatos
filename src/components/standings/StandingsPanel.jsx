@@ -6,7 +6,7 @@ function StandingsTable({ standings, teams, qualified = 0, total = 0, showQualif
   const teamMap = Object.fromEntries((teams || []).map((t) => [t.id, t]));
 
   return (
-    <div style={{ overflowX: 'auto' }}>
+    <div className="standings-wrapper" style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
       <table className="standings-table">
         <thead>
           <tr>

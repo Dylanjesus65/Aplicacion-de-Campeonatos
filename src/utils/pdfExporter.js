@@ -149,18 +149,32 @@ export function exportStandingsToPDF(standings, teams, tournamentName) {
     const y = startY + 20 + i * 22;
     const team = teams.find((t) => t.id === row.teamId);
 
+    // TODAS las filas tienen fondo oscuro (alternando entre dos tonos)
     if (i % 2 === 0) {
-      pdf.setFillColor(15, 22, 41);
-      pdf.rect(30, y - 13, pageWidth - 60, 20, 'F');
+      pdf.setFillColor(15, 22, 41);   // azul marino oscuro
+    } else {
+      pdf.setFillColor(20, 30, 55);   // azul marino ligeramente más claro
+    }
+    pdf.rect(30, y - 13, pageWidth - 60, 20, 'F');
+
+    // Borde izquierdo de color para top 3
+    if (i === 0) {
+      pdf.setFillColor(255, 215, 0);  // oro
+      pdf.rect(30, y - 13, 4, 20, 'F');
+    } else if (i === 1) {
+      pdf.setFillColor(192, 192, 192); // plata
+      pdf.rect(30, y - 13, 4, 20, 'F');
+    } else if (i === 2) {
+      pdf.setFillColor(205, 127, 50);  // bronce
+      pdf.rect(30, y - 13, 4, 20, 'F');
     }
 
     const dg = row.goalDiff >= 0 ? `+${row.goalDiff}` : `${row.goalDiff}`;
 
-    pdf.setTextColor(241, 245, 249);
+    // Texto principal en blanco claro
+    pdf.setTextColor(230, 235, 245);
     pdf.setFontSize(10);
 
-    // Position with medal
-    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`;
     pdf.text(`${i + 1}`, cols[0].x, y);
     pdf.text(team?.name || row.teamId, cols[1].x, y);
     pdf.text(`${row.played}`, cols[2].x, y);
@@ -171,13 +185,14 @@ export function exportStandingsToPDF(standings, teams, tournamentName) {
     pdf.text(`${row.goalsAgainst}`, cols[7].x, y);
     pdf.text(dg, cols[8].x, y);
 
-    // Points bold
+    // Puntos en verde brillante y negrita
     pdf.setFont('helvetica', 'bold');
-    pdf.setTextColor(0, 200, 83);
+    pdf.setTextColor(0, 220, 90);
     pdf.text(`${row.points}`, cols[9].x, y);
     pdf.setFont('helvetica', 'normal');
-    pdf.setTextColor(241, 245, 249);
+    pdf.setTextColor(230, 235, 245);
   });
+
 
   pdf.save(`${tournamentName.replace(/\s+/g, '_')}_posiciones.pdf`);
 }
